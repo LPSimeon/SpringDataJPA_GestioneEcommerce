@@ -1,14 +1,13 @@
 package com.sys.lps.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
+import java.io.Serializable;
 import java.sql.Date;
+import java.util.List;
 
 @Entity
-public class Cliente {
+public class Cliente implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -17,20 +16,24 @@ public class Cliente {
     private String email;
     private Date dataRegistrazione;
 
+    @OneToMany(mappedBy = "cliente")
+    private List<Ordine> ordini;
+
     protected Cliente() {
     }
 
-    public Cliente(String nome, String email, Date dataRegistrazione) {
+    public Cliente(String nome, String email, Date dataRegistrazione, List<Ordine> ordini) {
         this.nome = nome;
         this.email = email;
         this.dataRegistrazione = dataRegistrazione;
+        this.ordini = ordini;
     }
 
-    public long getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(long id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
@@ -56,5 +59,23 @@ public class Cliente {
 
     public void setDataRegistrazione(Date dataRegistrazione) {
         this.dataRegistrazione = dataRegistrazione;
+    }
+
+    public List<Ordine> getOrdini() {
+        return ordini;
+    }
+
+    public void setOrdini(List<Ordine> ordini) {
+        this.ordini = ordini;
+    }
+
+    @Override
+    public String toString() {
+        return "Cliente{" +
+                "id=" + id +
+                ", nome='" + nome + '\'' +
+                ", email='" + email + '\'' +
+                ", dataRegistrazione=" + dataRegistrazione +
+                '}';
     }
 }

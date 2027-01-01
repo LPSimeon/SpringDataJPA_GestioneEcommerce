@@ -1,12 +1,12 @@
 package com.sys.lps.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
+
+import java.io.Serializable;
+import java.util.List;
 
 @Entity
-public class Prodotto {
+public class Prodotto implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
@@ -14,6 +14,9 @@ public class Prodotto {
     private String nome;
     private Double prezzo;
     private Integer quantiDisponibile;
+
+    @ManyToMany(mappedBy = "prodotti")
+    private List<Ordine> ordini;
 
     protected Prodotto() {
     }
@@ -54,5 +57,23 @@ public class Prodotto {
 
     public void setQuantiDisponibile(Integer quantiDisponibile) {
         this.quantiDisponibile = quantiDisponibile;
+    }
+
+    public List<Ordine> getOrdini() {
+        return ordini;
+    }
+
+    public void setOrdini(List<Ordine> ordini) {
+        this.ordini = ordini;
+    }
+
+    @Override
+    public String toString() {
+        return "Prodotto{" +
+                "id=" + id +
+                ", nome='" + nome + '\'' +
+                ", prezzo=" + prezzo +
+                ", quantiDisponibile=" + quantiDisponibile +
+                '}';
     }
 }
